@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>STIVotingSystem</RootNamespace>
+    <AssemblyName>STIVotingSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Style.css" />
+    <Content Include="Content\shared-theme.css" />
+    <Content Include="Content\UIMotion.js" />
+    <Content Include="Content\LoginModal.js" />
+    <Content Include="Content\PartialVoting.js" />
+    <Content Include="Content\Admin.css" />
+    <Content Include="Content\AdminTheme.css" />
+    <Content Include="Content\AdminHeader.css" />
+    <Content Include="Content\Dashboard.css" />
+    <Content Include="Content\AdminHeader.js" />
+    <Content Include="Controls\AdminHeader.ascx" />
+    <Content Include="Content\ManageElections.css" />
+    <Content Include="Content\ElectionArchives.css" />
+    <Content Include="Content\ElectionArchiveDetails.js" />
+    <Content Include="Content\ManagePositions.css" />
+    <Content Include="Content\ManageStudents.css" />
+    <Content Include="Content\Results.css" />
+    <Content Include="Content\Results.js" />
+    <Content Include="Content\ManageCandidates.css" />
+    <Content Include="Content\ManageCandidates.js" />
+    <Content Include="Content\CandidateIcons.svg" />
+    <Content Include="Content\PositionIcons.svg" />
+    <Content Include="Database_Scripts\AddElectionArchiveDeletions.sql" />
+    <Content Include="Content\Fonts\InterVariable.woff2" />
+    <Content Include="Content\Fonts\Inter-LICENSE.txt" />
+    <Content Include="Content\Images\sti-logo.png" />
+    <Content Include="Controls\SiteHeader.ascx" />
+    <Content Include="Controls\WelcomeContent.ascx" />
+    <Content Include="Content\Images\sti-building-hd.png" />
+    <Content Include="Controls\AdminSidebar.ascx" />
+    <Content Include="ErrorPage.htm" />
+    <Content Include="Global.asax" />
+    <Content Include="Web.config" />
+    <Content Include="Default.aspx" />
+    <Content Include="Admin\Login.aspx" />
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\ManageElections.aspx" />
+    <Content Include="Admin\ManagePositions.aspx" />
+    <Content Include="Admin\ManageCandidates.aspx" />
+    <Content Include="Admin\ManageStudents.aspx" />
+    <Content Include="Admin\Results.aspx" />
+    <Content Include="Admin\ElectionArchives.aspx" />
+    <Content Include="Admin\Logout.aspx" />
+    <Content Include="Student\Login.aspx" />
+    <Content Include="Student\Information.aspx" />
+    <Content Include="Student\Dashboard.aspx" />
+    <Content Include="Student\Review.aspx" />
+    <Content Include="Student\Success.aspx" />
+    <Content Include="Student\Logout.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\AdminService.cs" />
+    <Compile Include="Classes\AcademicUnitTurnoutService.cs" />
+    <Compile Include="Classes\CandidateService.cs" />
+    <Compile Include="Classes\DatabaseHelper.cs" />
+    <Compile Include="Classes\ElectionService.cs" />
+    <Compile Include="Classes\ElectionArchiveService.cs" />
+    <Compile Include="Classes\ElectionArchiveDeletionService.cs" />
+    <Compile Include="Classes\Models.cs" />
+    <Compile Include="Classes\PasswordHelper.cs" />
+    <Compile Include="Classes\SecurityHelper.cs" />
+    <Compile Include="Classes\StudentService.cs" />
+    <Compile Include="Classes\VotingService.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Admin\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManageElections.aspx.cs">
+      <DependentUpon>ManageElections.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManagePositions.aspx.cs">
+      <DependentUpon>ManagePositions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManageCandidates.aspx.cs">
+      <DependentUpon>ManageCandidates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManageStudents.aspx.cs">
+      <DependentUpon>ManageStudents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Results.aspx.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ElectionArchives.aspx.cs">
+      <DependentUpon>ElectionArchives.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Information.aspx.cs">
+      <DependentUpon>Information.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Review.aspx.cs">
+      <DependentUpon>Review.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Success.aspx.cs">
+      <DependentUpon>Success.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets')" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53852</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:53852/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

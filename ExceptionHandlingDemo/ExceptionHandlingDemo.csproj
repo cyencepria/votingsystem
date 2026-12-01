@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{862693B6-69E0-489A-B0A2-B17082C149FD}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ExceptionHandlingDemo</RootNamespace>
+    <AssemblyName>ExceptionHandlingDemo</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <WarningLevel>4</WarningLevel>
+    <STIVotingSystemDllPath Condition=" '$(STIVotingSystemDllPath)' == '' ">$(MSBuildThisFileDirectory)..\bin\STIVotingSystem.dll</STIVotingSystemDllPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+    <Reference Include="STIVotingSystem">
+      <HintPath>$(STIVotingSystemDllPath)</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <None Include="App.config" />
+    <None Include="README.md" />
+    <None Include="RunDemo.ps1" />
+  </ItemGroup>
+  <Target Name="CheckVotingSystemDll" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(STIVotingSystemDllPath)')" Text="The existing STIVotingSystem DLL was not found at $(STIVotingSystemDllPath). Demo stopped. No production code will be built or changed automatically." />
+  </Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
